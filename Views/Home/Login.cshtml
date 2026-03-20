@@ -1,0 +1,30 @@
+@{ ViewData["Title"] = "Đăng Nhập Hệ Thống"; }
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-lg border-0 rounded-lg mt-5">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="font-weight-light my-2">CỔNG SINH VIÊN</h3>
+            </div>
+            <div class="card-body">
+                @if (TempData["LoiLogin"] != null)
+                {
+                    <div class="alert alert-danger text-center shadow-sm">@TempData["LoiLogin"]</div>
+                }
+                <form action="/Home/XacNhanLogin" method="post">
+                    <div class="form-floating mb-3">
+                        <label class="fw-bold text-secondary">Mã Sinh Viên</label>
+                        <input class="form-control" type="text" name="maSV" placeholder="Nhập mã SV..." required />
+                    </div>
+                    <div class="form-floating mb-4">
+                        <label class="fw-bold text-secondary">Mật Khẩu</label>
+                        <input class="form-control" type="password" name="matKhau" placeholder="Mật khẩu mặc định: 123456" required />
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-lg fw-bold" type="submit">ĐĂNG NHẬP</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

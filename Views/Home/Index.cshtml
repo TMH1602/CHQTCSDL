@@ -1,0 +1,121 @@
+﻿@model List<WebDangKy.Controllers.KetQuaDangKy>
+@{ ViewData["Title"] = "Đăng Ký Học Phần"; }
+
+<style>
+    body { background-color: #f8f9fa; }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        transition: transform 0.3s ease;
+    }
+    .glass-card:hover { transform: translateY(-5px); }
+    .btn-gradient {
+        background: linear-gradient(45deg, #4e54c8, #8f94fb);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    .btn-gradient:hover { box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4); transform: scale(1.02); }
+    .table-hover tbody tr:hover { background-color: #eef2ff; transition: 0.2s; }
+</style>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <h2 class="text-primary mb-0 fw-bold">HỆ THỐNG ĐĂNG KÝ HỌC PHẦN</h2>
+        <div>
+            <span class="fw-bold me-3">Xin chào: <span class="text-danger">@ViewBag.TenSV (@ViewBag.MaSV)</span></span>
+            <a href="/Home/SqlConsole" class="btn btn-dark btn-sm ms-2 shadow-sm">💻 Mở SQL Developer Web</a>
+            <a href="/Home/Logout" class="btn btn-outline-danger btn-sm ms-2 shadow-sm">Đăng Xuất</a>
+        </div>
+    </div>
+    
+    @if (TempData["ThongBao"] != null)
+    {
+        var msg = TempData["ThongBao"].ToString();
+        var alertClass = msg.Contains("thành công") ? "alert-success" : "alert-danger";
+        <div class="alert @alertClass text-center font-weight-bold shadow-sm">@msg</div>
+    }
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card glass-card border-0 mb-4">
+                <div class="card-header bg-primary text-white fw-bold" style="border-radius: 15px 15px 0 0;">CHỌN MÔN HỌC</div>
+                <div class="card-body">
+                    <form action="/Home/XuLyDangKy" method="post">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Danh sách lớp đang mở:</label>
+                            <select name="maLop" class="form-select border-primary shadow-sm" style="height: 50px;" required>
+                                <option value="" disabled selected>-- Bấm để chọn môn học --</option>
+                                @if (ViewBag.DanhSachLop != null)
+                                {
+                                    foreach (var lop in ViewBag.DanhSachLop)
+                                    {
+                                        <option value="@lop.MaLop">@lop.ThongTinLop</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-gradient w-100 fs-5 fw-bold py-2 shadow">ĐĂNG KÝ NGAY</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card glass-card border-0">
+                <div class="card-header bg-success text-white fw-bold" style="border-radius: 15px 15px 0 0;">KẾT QUẢ ĐĂNG KÝ CỦA BẠN</div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Lớp Học Phần</th>
+                                <th>Tên Môn</th>
+                                <th>Thời Gian ĐK</th>
+                                <th class="text-center">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="align-middle fw-bold text-primary px-3">@item.MaLop</td>
+                                        <td class="align-middle">@item.TenMH</td>
+                                        <td class="align-middle text-muted">@item.NgayDK</td>
+                                        <td class="text-center">
+                                            <form action="/Home/XuLyHuyMon" method="post" onsubmit="return confirm('Bạn có chắc muốn hủy lớp này?');">
+                                                <input type="hidden" name="maLop" value="@item.MaLop" />
+                                                <button type="submit" class="btn btn-sm btn-danger px-3 shadow-sm">Hủy Môn</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="4" class="text-center text-muted py-4">Bạn chưa đăng ký môn nào</td></tr>
+                            }
+                        </tbody>
+                        </tbody>
+                        
+                        <tfoot>
+                            <tr class="table-warning">
+                                <td colspan="3" class="text-end fw-bold text-danger fs-5 align-middle">TỔNG HỌC PHÍ TẠM TÍNH:</td>
+                                <td class="text-center fw-bold text-danger fs-4 align-middle">
+                                    <span class="badge bg-danger p-2 shadow-sm">@ViewBag.TongHocPhi</span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                        </table>
+                </div>
+            </div>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
