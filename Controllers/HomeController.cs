@@ -10,6 +10,10 @@ public class KetQuaDangKy {
     public string MaLop { get; set; }
     public string TenMH { get; set; }
     public string NgayDK { get; set; }
+    public int Thu { get; set; }
+    public int TietBD { get; set; }
+    public int SoTiet { get; set; }
+    public string Phong { get; set; }
 }
 
 // Class chứa thông tin lớp học phần để đổ ra Dropdown
@@ -99,24 +103,31 @@ public class HomeController : Controller
             ViewBag.DanhSachLop = dsLop;
 
             // Lấy danh sách sinh viên đã đăng ký
-            string sqlDK = "SELECT MaSV, HoTen, MaLop, TenMH, TO_CHAR(NgayDK, 'DD/MM/YYYY HH24:MI') as Ndotnet new gitignoregayDK FROM V_DSSV_DANGKY WHERE MaSV = :maSV ORDER BY NgayDK DESC";
-            using (OracleCommand cmdDK = new OracleCommand(sqlDK, conn))
-            {
-                cmdDK.Parameters.Add("maSV", OracleDbType.Varchar2).Value = maSV;
-                using (OracleDataReader readerDK = cmdDK.ExecuteReader())
-                {
-                    while (readerDK.Read())
-                    {
-                        dsDaDangKy.Add(new KetQuaDangKy {
-                            MaSV = readerDK["MaSV"].ToString(),
-                            HoTen = readerDK["HoTen"].ToString(),
-                            MaLop = readerDK["MaLop"].ToString(),
-                            TenMH = readerDK["TenMH"].ToString(),
-                            NgayDK = readerDK["NgayDK"].ToString()
-                        });
-                    }
-                }
-            }
+// Sửa câu lệnh SQL (thêm Thu, Tiet_BD, So_Tiet, Phong)
+string sqlDK = "SELECT MaSV, HoTen, MaLop, TenMH, TO_CHAR(NgayDK, 'DD/MM/YYYY HH24:MI') as NgayDK, Thu, Tiet_BD, So_Tiet, Phong FROM V_DSSV_DANGKY WHERE MaSV = :maSV ORDER BY NgayDK DESC";
+
+using (OracleCommand cmdDK = new OracleCommand(sqlDK, conn))
+{
+    cmdDK.Parameters.Add("maSV", OracleDbType.Varchar2).Value = maSV;
+    using (OracleDataReader readerDK = cmdDK.ExecuteReader())
+    {
+        while (readerDK.Read())
+        {
+            dsDaDangKy.Add(new KetQuaDangKy {
+                MaSV = readerDK["MaSV"].ToString(),
+                HoTen = readerDK["HoTen"].ToString(),
+                MaLop = readerDK["MaLop"].ToString(),
+                TenMH = readerDK["TenMH"].ToString(),
+                NgayDK = readerDK["NgayDK"].ToString(),
+                // Lấy thêm dữ liệu an toàn (đề phòng môn nào chưa xếp lịch thì trả về 0)
+                Thu = readerDK["Thu"] != DBNull.Value ? Convert.ToInt32(readerDK["Thu"]) : 0,
+                TietBD = readerDK["Tiet_BD"] != DBNull.Value ? Convert.ToInt32(readerDK["Tiet_BD"]) : 0,
+                SoTiet = readerDK["So_Tiet"] != DBNull.Value ? Convert.ToInt32(readerDK["So_Tiet"]) : 0,
+                Phong = readerDK["Phong"].ToString()
+            });
+        }
+    }
+}
             string sqlHocPhi = "SELECT FUNC_TINH_HOCPHI(:maSV) FROM DUAL";
             using (OracleCommand cmdHP = new OracleCommand(sqlHocPhi, conn))
             {

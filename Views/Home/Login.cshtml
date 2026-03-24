@@ -1,28 +1,43 @@
-@{ ViewData["Title"] = "Đăng Nhập Hệ Thống"; }
+@{ ViewData["Title"] = "Đăng Nhập"; Layout = "_Layout"; }
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-4">
-        <div class="card shadow-lg border-0 rounded-lg mt-5">
-            <div class="card-header bg-primary text-white text-center">
-                <h3 class="font-weight-light my-2">CỔNG SINH VIÊN</h3>
-            </div>
+<div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card glass-card border-0 p-4 shadow-lg">
             <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="bg-primary d-inline-block p-3 rounded-circle mb-3 shadow">
+                        <i class="bi bi-shield-lock-fill text-white fs-2"></i>
+                    </div>
+                    <h3 class="fw-bold">SINH VIÊN ĐĂNG NHẬP</h3>
+                    <p class="text-muted small">Vui lòng nhập thông tin để truy cập hệ thống</p>
+                </div>
+
                 @if (TempData["LoiLogin"] != null)
                 {
-                    <div class="alert alert-danger text-center shadow-sm">@TempData["LoiLogin"]</div>
+                    <div class="alert alert-danger border-0 shadow-sm text-center py-2 mb-3">
+                        <i class="bi bi-exclamation-triangle-fill"></i> @TempData["LoiLogin"] [cite: 34]
+                    </div>
                 }
+
                 <form action="/Home/XacNhanLogin" method="post">
-                    <div class="form-floating mb-3">
-                        <label class="fw-bold text-secondary">Mã Sinh Viên</label>
-                        <input class="form-control" type="text" name="maSV" placeholder="Nhập mã SV..." required />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-secondary">MÃ SINH VIÊN</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-person text-primary"></i></span>
+                            <input class="form-control border-start-0 py-2" type="text" name="maSV" placeholder="Nhập mã SV..." required /> [cite: 35]
+                        </div>
                     </div>
-                    <div class="form-floating mb-4">
-                        <label class="fw-bold text-secondary">Mật Khẩu</label>
-                        <input class="form-control" type="password" name="matKhau" placeholder="Mật khẩu mặc định: 123456" required />
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-secondary">MẬT KHẨU</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-key text-primary"></i></span>
+                            <input class="form-control border-start-0 py-2" type="password" name="matKhau" placeholder="••••••" required /> [cite: 36]
+                        </div>
                     </div>
-                    <div class="d-grid gap-2">
-                        <button class="btn btn-primary btn-lg fw-bold" type="submit">ĐĂNG NHẬP</button>
-                    </div>
+                    <button class="btn btn-primary w-100 fw-bold py-3 shadow border-0" 
+                            style="background: var(--primary-gradient);" type="submit">
+                        ĐĂNG NHẬP <i class="bi bi-arrow-right-short ms-1"></i> [cite: 37]
+                    </button>
                 </form>
             </div>
         </div>
