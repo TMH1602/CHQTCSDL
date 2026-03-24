@@ -1,61 +1,56 @@
 @using System.Data
 @model DataTable
-@{ ViewData["Title"] = "Oracle Web Console"; }
+@{ ViewData["Title"] = "SQL Developer Web"; }
 
 <style>
-    .console-bg { background-color: #1e1e1e; color: #d4d4d4; font-family: 'Courier New', Courier, monospace; }
-    .sql-input { background-color: #252526; color: #569cd6; border: 1px solid #3c3c3c; font-size: 16px; }
-    .sql-input:focus { background-color: #2d2d30; color: #9cdcfe; outline: none; box-shadow: 0 0 10px #007acc; }
-    .btn-run { background: linear-gradient(45deg, #007acc, #005a9e); border: none; font-weight: bold; transition: 0.3s; }
-    .btn-run:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0, 122, 204, 0.5); }
-    .table-dynamic th { background-color: #333; color: #4fc1ff; }
-    .table-dynamic td { color: #ce9178; }
+    .terminal-window { background: #1e1e1e; color: #d4d4d4; border-radius: 10px; border: 1px solid #333; }
+    .terminal-header { background: #333; padding: 10px 15px; border-radius: 10px 10px 0 0; }
+    .dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .sql-input { background: transparent !important; color: #9cdcfe !important; border: 1px solid #444 !important; font-family: 'Consolas', monospace; }
 </style>
 
-<div class="container-fluid mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="text-primary"><i class="bi bi-terminal"></i> ORACLE WEB DEVELOPER</h2>
-        <a href="/Home/Index" class="btn btn-outline-secondary">Trở về Đăng ký</a>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <h3 class="text-dark fw-bold mb-0"><i class="bi bi-code-square me-2"></i>SQL WORKBENCH</h3>
+        <a href="/Home/Index" class="btn btn-outline-primary btn-sm rounded-pill px-3">Quay Lại Dashboard</a>
     </div>
 
-    <div class="card console-bg shadow-lg border-0 mb-4">
-        <div class="card-body">
+    <div class="terminal-window shadow-lg mb-4">
+        <div class="terminal-header">
+            <span class="dot bg-danger"></span><span class="dot bg-warning"></span><span class="dot bg-success"></span>
+            <span class="ms-3 small opacity-50 fst-italic text-white">query_editor.sql</span>
+        </div>
+        <div class="card-body p-3">
             <form action="/Home/RunSql" method="post">
-                <div class="mb-3">
-                    <label class="form-label text-warning fw-bold">Nhập lệnh SQL (SELECT, UPDATE, INSERT, DELETE...):</label>
-                    <textarea name="query" class="form-control sql-input p-3" rows="4" placeholder="SELECT * FROM SINHVIEN...">@ViewBag.Query</textarea>
-                </div>
-                <button type="submit" class="btn btn-run text-white px-5 py-2"><i class="bi bi-play-fill"></i> RUN SCRIPT (F5)</button>
+                <textarea name="query" class="form-control sql-input mb-3" rows="5" placeholder="Gõ lệnh SQL tại đây...">@ViewBag.Query</textarea>
+                <button type="submit" class="btn btn-primary px-4 shadow border-0" style="background: var(--primary-gradient);">
+                    <i class="bi bi-play-fill"></i> RUN SCRIPT
+                </button>
             </form>
         </div>
     </div>
 
-    @if (ViewBag.ThongBao != null)
-    {
-        <div class="alert alert-@ViewBag.Status fw-bold shadow-sm">
-            >_ @ViewBag.ThongBao
+    @if (ViewBag.ThongBao != null) {
+        <div class="alert alert-@ViewBag.Status py-2 shadow-sm mb-4">
+            <i class="bi bi-terminal-fill me-2"></i> @ViewBag.ThongBao
         </div>
     }
 
-    @if (Model != null && Model.Rows.Count > 0)
-    {
-        <div class="card shadow border-0">
-            <div class="card-body p-0 overflow-auto" style="max-height: 500px;">
-                <table class="table table-bordered table-hover mb-0 table-dynamic console-bg">
-                    <thead>
+    @if (Model != null && Model.Rows.Count > 0) {
+        <div class="card glass-card border-0 overflow-hidden shadow">
+            <div class="table-responsive" style="max-height: 450px;">
+                <table class="table table-dark table-striped table-hover mb-0 small">
+                    <thead class="table-primary text-dark">
                         <tr>
-                            @foreach (DataColumn col in Model.Columns)
-                            {
-                                <th>@col.ColumnName</th>
+                            @foreach (DataColumn col in Model.Columns) {
+                                <th class="py-3">@col.ColumnName</th>
                             }
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (DataRow row in Model.Rows)
-                        {
+                        @foreach (DataRow row in Model.Rows) {
                             <tr>
-                                @foreach (var item in row.ItemArray)
-                                {
+                                @foreach (var item in row.ItemArray) {
                                     <td>@item.ToString()</td>
                                 }
                             </tr>
